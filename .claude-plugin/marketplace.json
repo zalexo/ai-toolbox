@@ -6,7 +6,7 @@
     {
       "name": "clock",
       "source": "./claude-code/mods/clock",
-      "description": "Local time and 5-hour / 7-day used limits in the status line. Requires early-access module hooks; tested with Claude Code 2.1.289."
+      "description": "Local time and 5-hour / 7-day used limits in the status line. Requires early-access module hooks; tested with Claude Code 2.1.358."
     }
   ]
 }

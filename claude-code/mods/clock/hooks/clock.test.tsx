@@ -39,7 +39,7 @@ test('the status line carries time and limits and follows the clock and measurem
   on('session.start', (_$, e) => ({ cwd: e.cwd }))
   let reported: Array<{ kind: string; percentUsed: number }> = []
   on('session.usage', () => ({
-    value: { startedAt: start, context: {}, rateLimits: reported },
+    value: { startedAt: start, context: { window: 200_000 }, rateLimits: reported },
   }))
   on('session.measure', (_$, e) => ({ changed: e.changed }))
 
@@ -55,7 +55,7 @@ test('the status line carries time and limits and follows the clock and measurem
   expect(statuses.at(-1)).toBe('14:31  23%  41%')
 
   await $.session.measure({
-    context: {},
+    context: { window: 200_000 },
     rateLimits: [
       { kind: 'five_hour', percentUsed: 25 },
       { kind: 'seven_day', percentUsed: 41 },
